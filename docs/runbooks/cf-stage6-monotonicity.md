@@ -121,7 +121,8 @@ databricks bundle run monotonicity -t prod --params "backtest=a4d4c4e0955046b8a6
 Up to two hours per run, and two or three runs: 141 worlds of 10 samples each. Run the same
 command again while the last line is `PARTIAL`; each run reuses the worlds already decided. ✅ Three
 `MEASURED` lines, the `QUALITY: agent over 3 decisions, 15 chains` block with a verdict, and
-`OK: 3 decisions`. Send Claude every run ID and the output.
+`OK: 3 decisions`. Send Claude every run ID and the output. Run nothing else on the chat
+endpoint meanwhile; runs that share it only slow each other down (ADR 0026, "Agent runs").
 
 ### B3. The independent check of every checked world
 

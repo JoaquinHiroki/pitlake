@@ -77,10 +77,9 @@ about 3 seconds each. A world that differs fails the decision.
 
 **The `sufficiency` job.** `pitlake-sufficiency-<target>` has one task, `suffice`, with the
 parameters `backtest`, `at`, `deciders`, `samples`, `min_agreement`, `verify` and `minutes`. It
-stops starting worlds after `minutes` (100 by default, under the two-hour timeout), spent on the
-instants in order, so up to three runs may go at once, one per instant: every write is an append
-and a decision's records are keyed by its decider and instant alone. Two runs at one instant would
-try the same worlds twice. Each decision prints `SUFFICIENT` with the set, how many worlds were
+stops starting worlds after `minutes` (100 by default), spent on the instants in order. Its
+timeout is twelve hours, so an agent search can run for up to 690 minutes in one run, and only
+one run goes at a time (see "Agent runs" below). Each decision prints `SUFFICIENT` with the set, how many worlds were
 tried and sampled, and the confirmation; `PARTIAL` while the search or the confirmation is not
 done, and the same command continues it; or `FAILED` when the real decision is not reproducible,
 the set alone does not decide the same, or a world differs from its rebuild or is not a coherent
@@ -111,6 +110,24 @@ Each set is exactly the items Stage 3 found to change a weight one at a time at 
 (ADR 0025): 84, 84 and 105, with none in one and not the other. For this strategy, then, what is
 necessary item by item is also jointly sufficient. `make ablationcheck` gave `IDENTICAL` and
 `COHERENT` for the three set worlds. The agent's sets are still to be run (runbook B2).
+
+## Agent runs (2026-11-30)
+
+The agent's search went first as three-instant runs of 100 minutes (103106915484469,
+356815176857842), which spent all their time on 2026-06-01: 144 worlds, down to 66 bars kept.
+On 2026-11-24 it went as one run per instant at once (698557642414849 for 2026-06-01,
+718839918150400 for 2026-08-27, 804624312043785 for 2026-10-08), alongside a monotonicity run
+on the same endpoint. That did not make it faster. A sampled world took a median of about
+100 seconds alone and 320 to 430 seconds with four runs sharing the endpoint, so the three
+runs sampled 43 worlds in 100 minutes, where one run alone had sampled 49 and 76. The endpoint,
+not the job, sets the pace: about one agent sample in ten seconds, however many runs ask.
+
+So the job goes back to one run at a time, three instants in order, and its timeout is twelve
+hours, so that a run can be given `minutes=690` instead of being restarted every two hours. At
+the end of these runs 2026-06-01 kept 66 items, 2026-08-27 463 of 2,542 after 25 worlds, and
+2026-10-08 604 of 2,705 after 17. From the strategy's search, which tried about three worlds per
+item of the set it found, the three agent searches need several hundred more worlds, about a
+day of endpoint time in all.
 
 ## Consequences
 
