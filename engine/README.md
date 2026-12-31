@@ -109,6 +109,8 @@ def decide(session):
     }
 ```
 
+`session.call` returns the tool's answer as text, the same text a chat agent reads, such as
+`Change over 1 session -0.25%, 5 sessions +0.79%, 20 sessions +12.26%, 60 sessions +31.77%.`
 `session.at` is the instant, `session.symbols` the five symbols and `session.tools` the tool
 definitions. Every call is recorded, and the agent must get its information only through them.
 
